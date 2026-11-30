@@ -12,6 +12,15 @@ services:
       interval: 5s
       retries: 10
 
+  # Web UI to browse the database: http://localhost:8081
+  # Login: System=PostgreSQL, Server=postgres, Username/Password=orderflow, Database=orderflow
+  adminer:
+    image: adminer
+    ports:
+      - "8081:8080"
+    depends_on:
+      - postgres
+
   # Single-node Kafka in KRaft mode (no ZooKeeper). Listens on localhost:9092.
   kafka:
     image: apache/kafka:3.9.0
